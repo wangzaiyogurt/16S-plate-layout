@@ -4,6 +4,8 @@
 
 `scripts/build_plate_map.py` validates normalized CSV inputs and derives outputs. First interpret the workbook or plate diagram and prepare explicit well-level rows. Use UTF-8 (with or without BOM), one header row and one record per line. Keep IDs as strings. Wells such as `A01` normalize to `A1`. Input wells must be valid 96-well coordinates.
 
+To recommend an allocation from original well meanings, use [layout planning](layout-planning.md) first. The helper takes the selected allocation as input; analysis metadata such as community, day, treatment, replicate and lineage can pass through as additional mapping columns.
+
 | Input | Columns | Notes |
 |---|---|---|
 | `placements.csv` | `VirtualPlate,Dest384Plate,Quadrant` | One row per virtual plate. Quadrant is `Q1`–`Q4`. Each physical plate and quadrant can be assigned only once. Identifiers are unique even under case-insensitive comparison. |
